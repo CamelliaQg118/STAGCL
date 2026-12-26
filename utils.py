@@ -56,10 +56,8 @@ def load_data(dataset, file_fold):
         adata.obs['layer_guess'] = df_meta['layer_guess']
         df_meta.columns = ['over', 'ground_truth']
         adata.obs['ground_truth'] = df_meta.iloc[:, 1]
-
         adata.var_names_make_unique()
         adata = adata_hvg(adata)
-        sc.pp.scale(adata)
         adata_X = PCA(n_components=200, random_state=42).fit_transform(adata.X)
         adata.obsm['X_pca'] = adata_X
 
